@@ -4,6 +4,8 @@ PowerShell Universal (PSU) lets you build web apps with PowerShell. This module 
 
 This is a set of tools, not a finished task-management app. You provide the app around the board, decide who can use it, and choose how changes are saved. The board does not save edits automatically.
 
+![Three-column Kanban board with sample cards, priorities, and assignees](assets/kanban-board.png)
+
 ## What Goes Where
 
 | If you want to... | Use... |
@@ -79,6 +81,8 @@ New-UDApp @appParameters
 Add this script to PSU as an app, then open that app in PSU. The exact place to save or register app scripts depends on how your PSU server is set up; ask your PSU administrator if you are unsure. The `app-examples/` folder contains larger examples for different board styles and features.
 
 By default, people can edit cards, add cards and columns, and move items. To save those changes, connect the component's `OnChange` event to code that writes the updated board using `Set-KanbanBoard` or your own storage. Without that save code, changes are temporary and will be lost when the page reloads.
+
+![Inline card editor with title, description, priority, assignee, due date, and category fields](assets/card-editing.png)
 
 ## Board Options
 
