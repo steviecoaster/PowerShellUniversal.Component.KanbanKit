@@ -20,9 +20,55 @@ The two folders serve different purposes:
 - `app-examples/` contains complete demo apps. These files stay in the source repository and are not included in the installed module.
 - `optional-api/` contains a template for HTTP routes. It stays in the source repository and is not included in the installed module.
 
-## Build And Install
+## Install
 
-To build the module, you need Node.js LTS and PowerShell 7. The PSU server must provide React 18 or newer. Node.js is not needed on the PSU server after the module has been built.
+Choose one of these methods to install the published module. The PSU server must provide React 18 or newer for the component to render.
+
+### From The PSU Web Interface
+
+1. In PSU, open **Manage > Modules > Discover**.
+2. Search for `PowerShellUniversal.Component.KanbanKit`.
+3. Select **Install** or **Install for All Users**, as appropriate for your PSU setup.
+
+Discover searches the curated PowerShell Universal Gallery and configured repositories. If the module does not appear, check **Manage > Modules > Sources** and confirm a source is configured and reachable.
+
+![PowerShell Universal Modules Discover page showing the Kanban Kit Gallery result](assets/psu-gallery-discover.png)
+
+![Kanban Kit Gallery result showing the Install and Install for All Users options](assets/psu-gallery-result.png)
+
+### From PowerShell Gallery
+
+Run one of these commands on the PSU server, using an account and install scope whose module path is visible to the PSU environment. `CurrentUser` installs only for the account running the command; use `AllUsers` from an elevated session if that is how your PSU server is configured. Choose either `Install-Module` or `Install-PSResource`, not both.
+
+With PowerShellGet:
+
+```powershell
+$installParameters = @{
+    Name = 'PowerShellUniversal.Component.KanbanKit'
+    Repository = 'PSGallery'
+    Scope = 'CurrentUser'
+}
+
+Install-Module @installParameters
+```
+
+With PSResourceGet:
+
+```powershell
+$installParameters = @{
+    Name = 'PowerShellUniversal.Component.KanbanKit'
+    Repository = 'PSGallery'
+    Scope = 'CurrentUser'
+}
+
+Install-PSResource @installParameters
+```
+
+`Install-PSResource` is available when PSResourceGet is installed. If you run either command from your workstation, it installs the module there, not on the PSU server.
+
+### Build From Source
+
+Use this method to build the module yourself. You need Node.js LTS and PowerShell 7. Node.js is not needed on the PSU server after the build.
 
 1. From the repository folder, run:
 
@@ -30,14 +76,19 @@ To build the module, you need Node.js LTS and PowerShell 7. The PSU server must 
 .\component.build.ps1
 ```
 
-2. Copy the generated `output/PowerShellUniversal.Component.KanbanKit` folder to a module folder that the PSU server searches. If you do not know that folder, ask your PSU administrator.
-3. Import the module in your PSU app script:
+2. Copy the generated `output/PowerShellUniversal.Component.KanbanKit` folder to a module folder that the PSU server searches. Ask your PSU administrator if you do not know that folder.
+
+The build creates the module files; it does not copy them to the PSU server or create an app.
+
+## After Installation
+
+Import the module in your PSU app script:
 
 ```powershell
 Import-Module -Name PowerShellUniversal.Component.KanbanKit
 ```
 
-The build creates the module files; it does not copy them to your PSU server or create an app. After installing an updated module, restart the affected PSU app and refresh its browser page.
+After installing or updating the module, restart the affected PSU app and refresh its browser page.
 
 ## Show A Board
 
@@ -86,7 +137,7 @@ By default, people can edit cards, add cards and columns, and move items. To sav
 
 ## Board Options
 
-The rest of this README is reference material. Most users only need the build, quick start, and saving sections above.
+The rest of this README is reference material. Most users only need one installation method, the quick start, and the saving section above.
 
 ## Parameters
 
