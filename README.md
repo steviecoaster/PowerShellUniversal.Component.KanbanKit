@@ -304,6 +304,10 @@ This table lists every property in the installed library's `BoardProps` interfac
 
 Named creation/drag flags remain upper bounds: options cannot enable a capability disabled by its named parameter. The library itself supplies virtualization, drag sensors, auto-scroll, previews, indicators, and default skeleton behavior; the wrapper does not replace the board engine.
 
+## License
+
+This module's original code is licensed under Apache-2.0. See `LICENSE` and `NOTICE`. Third-party licenses for the built JavaScript bundle are included in the generated `public/index.*.bundle.js.LICENSE.txt` file.
+
 ## Tests (For Module Contributors)
 
 From this directory:

@@ -10,7 +10,7 @@
     "dev": "webpack --mode development --env development --watch"
   },
   "author": "Stephen Valdinger",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "devDependencies": {
     "@babel/core": "^7.23.0",
     "@babel/preset-env": "^7.23.0",

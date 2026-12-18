@@ -29,7 +29,7 @@ try {
     }
     New-Item -Path $OutputPath -ItemType Directory -Force | Out-Null
 
-    foreach ($file in "$ModuleName.psd1", "$ModuleName.psm1", 'README.md') {
+    foreach ($file in "$ModuleName.psd1", "$ModuleName.psm1", 'README.md', 'LICENSE', 'NOTICE') {
         Copy-Item -LiteralPath (Join-Path $PSScriptRoot $file) -Destination $OutputPath
     }
     foreach ($folder in 'public', 'private') {
